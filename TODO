@@ -1,6 +1,5 @@
 BUG:
 
-the dialog of find text behavior strange.
 the text of running command is wrapped?
 
 [Open new tab with locale] -> [Set as default locale]
@@ -20,7 +19,6 @@ TODO:
 * response from unix sockets
 check vte_data->column
 ** confirm to save settings before exit
-* double click to select more...
 add programs to 'whitelist' when warning dialog appeared.
 sort menu via profile
 a scroll bar menu
