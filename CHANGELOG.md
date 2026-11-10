@@ -9,6 +9,8 @@ Lu, Chao-Ming (Tetralet); their entries are converted from its ChangeLog.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-11-10
+
 ### Added
 
 - Open a new window from the Dock on macOS: the menu of the LilyTerm icon
@@ -1678,7 +1680,8 @@ Update homepage, blog, phorum, IRC information.
 
 - Initial revision.
 
-[unreleased]: https://github.com/ebal/LilyTerm/compare/v0.14.5...HEAD
+[unreleased]: https://github.com/ebal/LilyTerm/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/ebal/LilyTerm/compare/v0.14.5...v0.15.0
 [0.14.5]: https://github.com/ebal/LilyTerm/compare/v0.14.4...v0.14.5
 [0.14.4]: https://github.com/ebal/LilyTerm/compare/v0.14.3...v0.14.4
 [0.14.3]: https://github.com/ebal/LilyTerm/compare/v0.14.2...v0.14.3
