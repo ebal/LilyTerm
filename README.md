@@ -37,16 +37,18 @@ with everything inside, or installed with Homebrew.
   Links that programs mark with OSC 8 (`ls --hyperlink`, `gcc`, `git`,
   `systemctl`, ...) open the same way, and show where they go in the
   corner of the window when the mouse is over them. Only web, ftp, `mailto:` and `file://` links open,
-  and a `file://` link only to a file on this machine (not one that `ls`
-  printed on a server over ssh).
+  and a `file://` link only to a file on this machine: not one that `ls`
+  printed on a server over ssh, and none at all while `ssh` (or one of the
+  programs listed under Paths) runs in the tab.
 - Paths: click a path to open it with the file manager command, as
   `open` / `xdg-open` do: `/etc/hosts`, `~/notes.txt`, `./build`,
   `src/main.c` and, with a line number as compilers print them,
   `main.c:42:5`. A relative path is taken in the directory of the shell.
   Only a file or directory that exists opens. A program (an executable
   file, an `.app`, or a file that runs a command when it is opened, as a
-  `.terminal`, `.command`, `.fileloc` or `.desktop` file) is not run: its
-  folder opens. While `ssh`, `mosh`, `et`, `telnet`, `docker`, `podman`,
+  `.terminal`, `.command`, `.jar`, `.fileloc`, `.url` or `.desktop` file)
+  is not run, and an installer (`.pkg`, `.mobileconfig`, `.prefPane`,
+  `.flatpakref`, ...) is not opened: its folder opens. While `ssh`, `mosh`, `et`, `telnet`, `docker`, `podman`,
   `kubectl` or `lxc` runs in the tab, paths do not open: they are the ones
   of the other machine or of the container. (LilyTerm tells by the name of
   the program in the foreground of the tab, so a program that starts ssh

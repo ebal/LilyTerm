@@ -16,6 +16,23 @@ Lu, Chao-Ming (Tetralet); their entries are converted from its ChangeLog.
   [Shell > New Window] in the menu bar now also works while the About
   panel is in front.
 
+### Fixed
+
+- Fix a `file:///PATH` hyperlink (OSC 8) that a program printed over
+  `ssh` (or in `docker exec`, ...) opening the file of that path on this
+  machine: as for a path, a `file://` link opens nothing while one of those
+  runs in the tab. Web links still open.
+- Fix a click on a `.jar` file running it in Java, and on an installer
+  (`.pkg`, `.mpkg`, `.mobileconfig`, `.prefPane`, `.saver`, `.workflow`,
+  `.flatpakref`) or a `.url` link file opening it: the folder of the file
+  opens instead, as for the other programs.
+- Pass a link to the browser (or the mail client, ...) as one argument
+  whatever it holds: LilyTerm split the command line on tabs after adding
+  the link to it.
+- Keep the files of the socket that runs all windows in one LilyTerm out
+  of the programs it starts (close-on-exec), and keep its address after an
+  error in one request.
+
 ## [0.14.5] - 2026-10-29
 
 ### Changed

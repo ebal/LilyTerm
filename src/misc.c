@@ -878,6 +878,26 @@ gchar *replace_xdg_open(const gchar *command)
 	return g_strconcat("open", args, NULL);
 }
 
+// The argv that opens URL with COMMAND, a program and its arguments separated
+// by tabs, as a profile has it ("open", "firefox\t--new-tab"): those, and URL
+// as one more argument, whatever characters it has. NULL without a program:
+// the URL is never the program to run. Free it with g_strfreev().
+gchar **get_command_argv(const gchar *command, const gchar *url)
+{
+	if ((url==NULL) || (command==NULL) || (command[0]=='\0') || (command[0]=='\t')) return NULL;
+
+	GPtrArray *argv = g_ptr_array_new();
+	gchar **words = g_strsplit(command, "\t", -1);
+	gint i;
+	for (i=0; words[i]; i++)
+		g_ptr_array_add(argv, words[i]);
+	// the strings are in argv now
+	g_free(words);
+	g_ptr_array_add(argv, g_strdup(url));
+	g_ptr_array_add(argv, NULL);
+	return (gchar **)g_ptr_array_free(argv, FALSE);
+}
+
 // The email address ADDRESS that was clicked, as a mailto: URL. The link may
 // say "user@host" alone, but open(1) and xdg-open take that for a file, and
 // mail clients take mailto: URLs too. Free the returned string with g_free().
@@ -990,40 +1010,40 @@ gchar *get_clicked_path(const gchar *text, const gchar *dir, const gchar *home)
 // What a click on PATH (a path, or a file:// link) opens with the file
 // manager command: PATH itself, but the directory of a program, which
 // open(1) would run (a Unix executable runs in Terminal.app, an .app starts),
-// and of a file that runs a command or opens another file without being
-// executable: a .terminal file of Terminal.app (its CommandString), a
-// .command or .tool, a .fileloc, .inetloc or .webloc (a link), and a
-// .desktop launcher. A click shows where it is; it does not start it.
-// Free it with g_free().
+// and of a file (or a bundle, a directory that macOS takes for one file) that
+// runs a command, installs something or opens another file without being
+// executable:
+//   .app .terminal .command .tool	run (a .terminal file its CommandString)
+//   .jar				runs in Java, where it is installed
+//   .pkg .mpkg .mobileconfig .prefPane .saver .workflow .flatpakref
+//					install a package, a profile, a pane, ...
+//   .fileloc .inetloc .webloc .url	open the file or URL in it
+//   .desktop				a launcher
+// A click shows where it is; it does not start it. Free it with g_free().
 gchar *get_file_to_open(const gchar *path)
 {
 	if (path==NULL) return NULL;
 
-	const gchar *runs[] = { ".terminal", ".command", ".tool", ".fileloc", ".inetloc", ".webloc",
-				".desktop", NULL };
-	gboolean program = FALSE;
-	if (g_file_test(path, G_FILE_TEST_IS_DIR))
-	{
-		gsize len = strlen(path);
-		while ((len > 1) && (path[len-1]=='/')) len--;
-		program = (len > 4) && (g_ascii_strncasecmp(path + len - 4, ".app", 4)==0);
-	}
-	else
-	{
-		program = g_file_test(path, G_FILE_TEST_IS_EXECUTABLE);
-		gsize len = strlen(path);
-		gint i;
-		for (i=0; runs[i] && (! program); i++)
-		{
-			gsize ext_len = strlen(runs[i]);
-			program = (len > ext_len) && (g_ascii_strcasecmp(path + len - ext_len, runs[i])==0);
-		}
-	}
-
-	if (! program) return g_strdup(path);
+	const gchar *runs[] = { ".app", ".terminal", ".command", ".tool", ".jar",
+				".pkg", ".mpkg", ".mobileconfig", ".prefpane", ".saver", ".workflow", ".flatpakref",
+				".fileloc", ".inetloc", ".webloc", ".url", ".desktop", NULL };
 	gchar *trimmed = g_strdup(path);
 	gsize len = strlen(trimmed);
 	while ((len > 1) && (trimmed[len-1]=='/')) trimmed[--len] = '\0';
+
+	gboolean program = (! g_file_test(path, G_FILE_TEST_IS_DIR)) && g_file_test(path, G_FILE_TEST_IS_EXECUTABLE);
+	gint i;
+	for (i=0; runs[i] && (! program); i++)
+	{
+		gsize ext_len = strlen(runs[i]);
+		program = (len > ext_len) && (g_ascii_strcasecmp(trimmed + len - ext_len, runs[i])==0);
+	}
+
+	if (! program)
+	{
+		g_free(trimmed);
+		return g_strdup(path);
+	}
 	gchar *dir = g_path_get_dirname(trimmed);
 	g_free(trimmed);
 	return dir;

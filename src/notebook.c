@@ -1627,15 +1627,10 @@ gboolean open_url_with_external_command (gchar *url, gint tag, struct Window *wi
 	if ((win_data==NULL) || (page_data==NULL)) return FALSE;
 #endif
 
-	gchar *full_command = g_strdup_printf("%s\t%s", win_data->user_command[tag].command, url);
-	gchar **argv = split_string(full_command, "\t", -1);
-#ifdef SAFEMODE
-	if (argv==NULL)
-	{
-		g_free(full_command);
-		return FALSE;
-	}
-#endif
+	// the URL is one argument, whatever it holds (no tab splits it)
+	gchar **argv = get_command_argv(win_data->user_command[tag].command, url);
+	if (argv==NULL) return FALSE;
+	gchar *full_command = g_strjoinv(" ", argv);
 	gint argc = 0;
 	while (argv[argc])
 		argc++;
@@ -1753,13 +1748,6 @@ gboolean open_url_with_external_command (gchar *url, gint tag, struct Window *wi
 						      NULL,
 						      NULL) == FALSE)
 			{
-				gint i=0;
-				while (full_command[i])
-				{
-					if (full_command[i]=='\t')
-						full_command[i]=' ';
-					i++;
-				}
 				create_child_process_failed_dialog(win_data,
 									  full_command,
 									  NULL);
@@ -1772,10 +1760,15 @@ gboolean open_url_with_external_command (gchar *url, gint tag, struct Window *wi
 		case 2:
 		{
 			confirm_to_execute = FALSE;
-			gchar *new_command = g_strdup_printf("-u\t%s\t-e\t%s",
-							     win_data->profile,
-							     full_command);
-			gchar **new_argv = split_string(new_command, "\t", -1);
+			// -u PROFILE -e COMMAND... URL
+			gchar **new_argv = g_new0(gchar *, argc + 4);
+			new_argv[0] = g_strdup("-u");
+			// (never NULL: g_strfreev() would stop there)
+			new_argv[1] = g_strdup(win_data->profile? win_data->profile: "");
+			new_argv[2] = g_strdup("-e");
+			gint i;
+			for (i=0; i<argc; i++)
+				new_argv[i+3] = g_strdup(argv[i]);
 			gchar *locale = win_data->default_locale;
 #ifdef SAFEMODE
 			if (win_data->user_command[tag].locale &&
@@ -1837,7 +1830,6 @@ gboolean open_url_with_external_command (gchar *url, gint tag, struct Window *wi
 				   NULL);
 			g_free(new_environs);
 			g_free(encoding);
-			g_free (new_command);
 			g_strfreev(new_argv);
 			g_free(pwd);
 			confirm_to_execute = TRUE;
@@ -1870,6 +1862,16 @@ gboolean compare_win_page_encoding(GtkWidget *menu_item_encoding, gchar *encodin
 	return compare_strings(gtk_widget_get_name (menu_item_encoding), encoding_str, FALSE);
 }
 
+// TRUE while ssh (or mosh, docker exec, ...) runs in the front of the tab of
+// PAGE_DATA: the paths it prints are the ones of another machine.
+static gboolean page_runs_remote_login(struct Page *page_data)
+{
+	gchar **stats = get_pid_stat(get_tpgid(page_data->pid), 4);
+	gboolean remote = stats && stats[0] && stats[1] && stats[2] && is_remote_login(stats[2]);
+	g_strfreev(stats);
+	return remote;
+}
+
 // The returned string should be freed when no longer needed.
 gchar *get_url(GdkEventButton *event, struct Page *page_data, gint *tag)
 {
@@ -1892,6 +1894,13 @@ gchar *get_url(GdkEventButton *event, struct Page *page_data, gint *tag)
 		g_free(hyperlink);
 		// one that is not opened (ssh:, a file on another machine) is no link
 		if (hyperlink_tag < 0) return NULL;
+		// A file:// link with no host (or this one) that a program over ssh
+		// printed: it names a file of the other machine, whatever it says.
+		if ((hyperlink_tag == TAG_FILE) && page_runs_remote_login(page_data))
+		{
+			g_free(hyperlink_url);
+			return NULL;
+		}
 		if (tag) *tag = hyperlink_tag;
 		return hyperlink_url;
 	}
@@ -1904,10 +1913,7 @@ gchar *get_url(GdkEventButton *event, struct Page *page_data, gint *tag)
 	if ((page_data->path_tag >= 0) && (vte_tag == page_data->path_tag))
 	{
 		// not the path that ssh (or mosh, ...) printed: it is on another machine
-		gchar **stats = get_pid_stat(get_tpgid(page_data->pid), 4);
-		gboolean remote = stats && stats[0] && stats[1] && stats[2] && is_remote_login(stats[2]);
-		g_strfreev(stats);
-		if (remote)
+		if (page_runs_remote_login(page_data))
 		{
 			g_free(url);
 			return NULL;

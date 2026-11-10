@@ -652,6 +652,46 @@ run_osc8_tests() {
 	fi
 	touch "$odir/quit"
 	wait "$pid" 2>/dev/null
+
+	# Over ssh (a script of that name, the foreground program of the tab) a
+	# file:// link with no host names a file of the other machine: it opens
+	# nothing here. A web link still opens: the click did arrive.
+	mkdir -p "$odir/bin"
+	cat > "$odir/bin/ssh" <<-EOF
+		#!/bin/sh
+		link() { printf '\033]8;;%s\033\\\\%s\033]8;;\033\\\\\n' "\$1" "\$2"; }
+		printf '\033[H\033[2J'
+		link file:///etc/hosts 'remote file'
+		link https://example.com/over-ssh 'web link'
+		while [ ! -e "$odir/quit-ssh" ]; do sleep 0.2; done
+	EOF
+	printf '#!/bin/sh\nexec "%s/bin/ssh"\n' "$odir" > "$odir/ssh-shell"
+	chmod +x "$odir/bin/ssh" "$odir/ssh-shell"
+	rm -f "$odir/opened"
+	SHELL="$odir/ssh-shell" timeout 40 "$LILYTERM" -s -u "$odir/profile" -g 80x6 > "$work/osc8-ssh.log" 2>&1 &
+	pid=$!
+	id=''
+	if wait_for 15 eval 'id=$(xdotool search --onlyvisible --class lilyterm 2>/dev/null | tail -n1); [ -n "$id" ]'; then
+		sleep 1.5
+		eval "$(xdotool getwindowgeometry --shell "$id")"
+		xdotool mousemove --window "$id" $((WIDTH * 9 / 160)) $((HEIGHT / 12)) click 1
+		sleep 2
+		if [ -e "$odir/opened" ]; then
+			ng "[x11] OSC 8: a file:/// link over ssh opened '$(cat "$odir/opened")' here"
+		else
+			ok "[x11] OSC 8: a file:/// link over ssh opens nothing here"
+		fi
+		xdotool mousemove --window "$id" $((WIDTH * 9 / 160)) $((HEIGHT * 3 / 12)) click 1
+		if wait_for 5 test -s "$odir/opened" && [ "$(cat "$odir/opened")" = https://example.com/over-ssh ]; then
+			ok "[x11] OSC 8: a web link over ssh still opens"
+		else
+			ng "[x11] OSC 8: a web link over ssh: got '$(cat "$odir/opened" 2>/dev/null)'"
+		fi
+	else
+		ng "[x11] OSC 8: no LilyTerm window for the ssh test"
+	fi
+	touch "$odir/quit-ssh"
+	wait "$pid" 2>/dev/null
 }
 
 # A tab shows the directory of the shell, and the window title the name of

@@ -119,6 +119,7 @@ typedef enum {
 gboolean init_socket_fd();
 gboolean init_socket_data(gchar *package_name);
 gboolean set_fd_non_block(gint *fd);
+static void set_fd_cloexec(gint fd);
 gboolean query_socket(gint64 wait);
 static gint open_socket_lock(void);
 static void release_socket_lock(void);
@@ -217,6 +218,7 @@ gboolean init_socket_fd(void)
 	if (socket_fd < 0)
 		// main_channel is NULL, so that we don't need to launch clear_channel()
 		return socket_fault(GTK_SOCKET_ERROR_CREATE_SOCKET_FILE, error, NULL, FALSE);
+	set_fd_cloexec(socket_fd);
 	return TRUE;
 }
 
@@ -256,6 +258,15 @@ gboolean init_socket_data(gchar *package_name)
 
 	// set this socket is non-block
 	return set_fd_non_block(&socket_fd);
+}
+
+// Not for the programs LilyTerm starts: GLib closes the fds of a child it
+// spawns, but a socket must not depend on how a child is started.
+// (SOCK_CLOEXEC and accept4() are not on macOS.)
+static void set_fd_cloexec(gint fd)
+{
+	gint flags = fcntl(fd, F_GETFD, 0);
+	if (flags >= 0) fcntl(fd, F_SETFD, flags | FD_CLOEXEC);
 }
 
 // it will return TRUE if scucceed
@@ -532,6 +543,7 @@ gboolean accept_socket(GIOChannel *source, GIOCondition condition, GSourceFunc r
 			return TRUE;
 		}
 
+		set_fd_cloexec(read_fd);
 		if ( ! set_fd_non_block(&read_fd))
 		{
 			close(read_fd);
@@ -728,7 +740,14 @@ gboolean socket_fault(Unix_Socket_Error type, GError *error, GIOChannel *channel
 	if (error) g_clear_error (&error);
 	clear_channel(channel, unref);
 
-	if (type != GTK_SOCKET_ERROR_CONNECT_SOCKET) address_len = -1;
+	// A fault of one request (on its own channel) leaves the server alone:
+	// only one of the socket itself drops its address.
+	// (accept() failing is one; a hang up of the listening socket is not)
+	gboolean request_fault = ((type == GTK_SOCKET_ERROR_ACCEPT_REQUEST) && (channel == NULL)) ||
+				 (type == GTK_SOCKET_ERROR_RECEIVE_DATA) ||
+				 (type == GTK_SOCKET_ERROR_GOT_NULL_STRING) ||
+				 (channel && (channel != main_channel));
+	if ((type != GTK_SOCKET_ERROR_CONNECT_SOCKET) && (! request_fault)) address_len = -1;
 
 	return FALSE;
 }

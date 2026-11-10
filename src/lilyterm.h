@@ -72,6 +72,7 @@ gchar *colorful_max_new_lines(gchar *string, gint max, gint output_line);
 gchar *join_pasted_lines(const gchar *str);
 gchar *replace_xdg_open(const gchar *command);
 gchar *get_mailto_url(const gchar *address);
+gchar **get_command_argv(const gchar *command, const gchar *url);
 gchar *get_search_pattern(const gchar *text, gboolean use_regex);
 gint get_hyperlink_tag(const gchar *uri, const gchar *host_name, gchar **url);
 const gchar *get_path_regex(void);

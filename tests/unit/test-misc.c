@@ -408,10 +408,23 @@ static void test_get_file_to_open(void)
 	g_assert_cmpint(g_mkdir(app, 0700), ==, 0);
 	// files that run a command or open another file, without being executable
 	const gchar *runs[] = { "Profile.terminal", "Profile.TERMINAL", "go.command", "x.tool",
-				"link.fileloc", "link.inetloc", "page.webloc", "app.desktop", NULL };
+				"tool.jar", "Install.pkg", "Install.mpkg", "wifi.mobileconfig", "app.flatpakref",
+				"link.fileloc", "link.inetloc", "page.webloc", "site.url", "app.desktop", NULL };
 	// and their look-alikes, which are files like any other
-	const gchar *plain[] = { "notes.terminal.txt", "terminal", "desktop", NULL };
+	const gchar *plain[] = { "notes.terminal.txt", "terminal", "desktop", "jar", "notes.url.txt", NULL };
+	// bundles: directories that macOS opens as one file, and installs or runs
+	const gchar *bundles[] = { "Thing.prefPane", "Flurry.saver", "Do.workflow", "Big.mpkg", "Old.pkg/", NULL };
 	gint n;
+	for (n=0; bundles[n]; n++)
+	{
+		gchar *f = g_build_filename(top, bundles[n], NULL);
+		g_assert_cmpint(g_mkdir(f, 0700), ==, 0);
+		gchar *out = get_file_to_open(f);
+		g_assert_cmpstr(out, ==, top);
+		g_free(out);
+		g_rmdir(f);
+		g_free(f);
+	}
 	for (n=0; runs[n]; n++)
 	{
 		gchar *f = g_build_filename(top, runs[n], NULL);
@@ -461,6 +474,30 @@ static void test_get_file_to_open(void)
 	g_free(text);
 	g_free(script);
 	g_free(top);
+}
+
+// ---- the command that opens a link: the URL is one argument ----
+static void test_get_command_argv(void)
+{
+	gchar **argv = get_command_argv("open", "https://example.com/a b");
+	g_assert_cmpuint(g_strv_length(argv), ==, 2);
+	g_assert_cmpstr(argv[0], ==, "open");
+	g_assert_cmpstr(argv[1], ==, "https://example.com/a b");
+	g_strfreev(argv);
+
+	// the arguments of the command are split on tabs, the URL never is
+	argv = get_command_argv("firefox\t--new-tab", "https://x/\t-P\tevil");
+	g_assert_cmpuint(g_strv_length(argv), ==, 3);
+	g_assert_cmpstr(argv[0], ==, "firefox");
+	g_assert_cmpstr(argv[1], ==, "--new-tab");
+	g_assert_cmpstr(argv[2], ==, "https://x/\t-P\tevil");
+	g_strfreev(argv);
+
+	// no program: the URL is not run instead
+	g_assert_null(get_command_argv("", "https://example.com"));
+	g_assert_null(get_command_argv("\topen", "https://example.com"));
+	g_assert_null(get_command_argv(NULL, "https://example.com"));
+	g_assert_null(get_command_argv("open", NULL));
 }
 
 static void test_is_remote_login(void)
@@ -665,6 +702,7 @@ int main(int argc, char *argv[])
 	g_test_add_func("/misc/strip-trailing-blanks", test_strip_trailing_blanks);
 	g_test_add_func("/misc/file-to-open", test_get_file_to_open);
 	g_test_add_func("/misc/remote-login", test_is_remote_login);
+	g_test_add_func("/misc/command-argv", test_get_command_argv);
 	g_test_add_func("/misc/local-dir-from-uri", test_get_local_dir_from_uri);
 	g_test_add_func("/misc/macos-us-keyval", test_macos_us_keyval);
 	return g_test_run();
