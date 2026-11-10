@@ -9,6 +9,13 @@ Lu, Chao-Ming (Tetralet); their entries are converted from its ChangeLog.
 
 ## [Unreleased]
 
+### Added
+
+- Open a new window from the Dock on macOS: the menu of the LilyTerm icon
+  has [New Window], as in Terminal.app, and the window comes to the front.
+  [Shell > New Window] in the menu bar now also works while the About
+  panel is in front.
+
 ## [0.14.5] - 2026-10-29
 
 ### Changed

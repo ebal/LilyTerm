@@ -555,6 +555,8 @@ static struct Window *macos_menu_window(void)
 	return win_data;
 }
 
+static gboolean macos_activate(gpointer data);
+
 // Run from the main loop: AppKit calls the action while it tracks the menu.
 static gboolean macos_menu_activate(gpointer data)
 {
@@ -568,6 +570,9 @@ static gboolean macos_menu_activate(gpointer data)
 		menu_active_window = win_data->window;
 		deal_key_press(win_data->window, tag, win_data);
 		menu_active_window = menu_active_window_orig;
+		// From the Dock menu LilyTerm may not be the active application:
+		// the new window would open behind the one in front.
+		if (tag == KEY_NEW_WINDOW) macos_activate(NULL);
 	}
 	return FALSE;
 }
@@ -585,6 +590,10 @@ static void macos_menu_action(id self, SEL cmd, id sender)
 // AppKit gives the menu the keys that GTK+ does not take.
 static BOOL macos_menu_validate(id self, SEL cmd, id item)
 {
+	// A new window and Quit act on no terminal: they are always there
+	glong tag = ((glong (*)(id, SEL))objc_msgSend)(item, sel_registerName("tag"));
+	if ((tag == KEY_NEW_WINDOW) || (tag == MACOS_MENU_QUIT)) return (BOOL) 1;
+
 	id app = ((id (*)(Class, SEL))objc_msgSend)(objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
 	id key_window = ((id (*)(id, SEL))objc_msgSend)(app, sel_registerName("keyWindow"));
 	if (key_window == NULL) return (BOOL) 1;
@@ -659,6 +668,46 @@ static id macos_menu_bar_add(id menu_bar, const gchar *title)
 	((void (*)(id, SEL, id))objc_msgSend)(item, sel_registerName("setSubmenu:"), menu);
 	((void (*)(id, SEL))objc_msgSend)(menu, sel_registerName("release"));
 	return menu;
+}
+
+// ---- The menu of the Dock icon ----
+//
+// AppKit asks the delegate of NSApp for the items it adds to the menu of the
+// Dock icon (-applicationDockMenu:), as [New Window] in Terminal.app. GTK+ 3
+// sets no delegate (only GtkApplication does): LilyTerm sets its own.
+
+// lives as long as LilyTerm
+static id macos_dock_menu = NULL;
+
+// -[LilyTermAppDelegate applicationDockMenu:]
+static id macos_application_dock_menu(id self, SEL cmd, id sender)
+{
+	return macos_dock_menu;
+}
+
+static void macos_create_dock_menu(id target)
+{
+	macos_dock_menu = macos_menu_new("");
+	id item = macos_menu_add_item(macos_dock_menu, _("New Window"), "menuAction:", "", 0);
+	((void (*)(id, SEL, id))objc_msgSend)(item, sel_registerName("setTarget:"), target);
+	((void (*)(id, SEL, glong))objc_msgSend)(item, sel_registerName("setTag:"), (glong) KEY_NEW_WINDOW);
+
+	SEL dock_menu = sel_registerName("applicationDockMenu:");
+	id app = ((id (*)(Class, SEL))objc_msgSend)(objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
+	id delegate = ((id (*)(id, SEL))objc_msgSend)(app, sel_registerName("delegate"));
+	if (delegate)
+	{
+		// a delegate of a newer GTK+: give it the method, unless it has one
+		class_addMethod(object_getClass(delegate), dock_menu, (IMP)macos_application_dock_menu, "@@:@");
+		return;
+	}
+	Class delegate_class = objc_allocateClassPair(objc_getClass("NSObject"), "LilyTermAppDelegate", 0);
+	if (delegate_class==NULL) return;
+	class_addMethod(delegate_class, dock_menu, (IMP)macos_application_dock_menu, "@@:@");
+	objc_registerClassPair(delegate_class);
+	// NSApp does not retain its delegate: this one lives as long as LilyTerm
+	delegate = ((id (*)(Class, SEL))objc_msgSend)(delegate_class, sel_registerName("new"));
+	((void (*)(id, SEL, id))objc_msgSend)(app, sel_registerName("setDelegate:"), delegate);
 }
 
 // After the first window is up: the key equivalents come from its profile.
@@ -747,6 +796,8 @@ static gboolean macos_create_menu_bar(gpointer data)
 	((void (*)(id, SEL, id))objc_msgSend)(app, sel_registerName("setMainMenu:"), menu_bar);
 	((void (*)(id, SEL, id))objc_msgSend)(app, sel_registerName("setWindowsMenu:"), window_menu);
 	((void (*)(id, SEL))objc_msgSend)(menu_bar, sel_registerName("release"));
+
+	macos_create_dock_menu(target);
 	return FALSE;
 }
 
