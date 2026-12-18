@@ -1,6 +1,6 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR 2014 FULL NAME <EMAIL@ADDRESS>
-# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR 2026 FULL NAME <EMAIL@ADDRESS>
+# This file is distributed under the same license as the LilyTerm package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: LilyTerm \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2014-12-27 11:40+0800\n"
+"POT-Creation-Date: 2026-12-18 18:50+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,441 +17,414 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: console.c:121
+#: console.c:117
 #, c-format
 msgid "Please report bug at <%s>.\n"
 msgstr ""
 
-#: console.c:122 dialog.c:1078
+#: console.c:118 dialog.c:854
 #, c-format
 msgid "Thank you for using %s!"
 msgstr ""
 
 #. TRANSLATE NOTE: Please be care of the length of the following usage translation,
 #. TRANSLATE NOTE: It should be shorter than 80 columns.
-#: console.c:140
+#: console.c:136
 #, c-format
 msgid ""
 "%s is a libvte based X Terminal Emulator.\n"
 "\n"
 msgstr ""
 
-#: console.c:141
+#: console.c:137
 msgid "Use -T/--title {title} to specify the window title.\n"
 msgstr ""
 
-#: console.c:142
+#: console.c:138
 msgid "Use -R/--role {role} to specify the WM_WINDOW_ROLE string of window.\n"
 msgstr ""
 
-#: console.c:143
+#: console.c:139
 msgid "Use -t/--tab {number} to open multi tabs when starting up.\n"
 msgstr ""
 
-#: console.c:144
+#: console.c:140
 msgid ""
 "Use -n/--tab_names {tab names} to specify tab names, separate with <space>.\n"
 msgstr ""
 
-#: console.c:145
+#: console.c:141
 msgid ""
 "Use -d/--directory {directory} to specify the init directory when starting "
 "up.\n"
 msgstr ""
 
-#: console.c:146
+#: console.c:142
 msgid ""
 "Use -g/--geometry {WIDTHxHEIGHT[+-]XOFFSET[+-]YOFFSET} to specify the "
 "geometry.\n"
 msgstr ""
 
-#: console.c:147
+#: console.c:143
 msgid "Use -l/-ls/--login to make the shell invoked as a login shell.\n"
 msgstr ""
 
-#: console.c:148
+#: console.c:144
 msgid "Use -ut to disable recording the session in lastlog, utmp and wtmp.\n"
 msgstr ""
 
-#: console.c:149
+#: console.c:145
 msgid ""
 "Use -H/--hold to hold the terminal window open when -e/-x command "
 "terminated.\n"
 msgstr ""
 
-#: console.c:151
+#: console.c:146
 msgid "Use -s/--separate to run in separate process.\n"
 msgstr ""
 
-#: console.c:152
+#: console.c:147
 msgid ""
 "Use -j/--join to integrate new created tabs to the last accessed window.\n"
 msgstr ""
 
-#: console.c:153
+#: console.c:148
+msgid ""
+"Use -J to disable integrating new created tabs to the last accessed window.\n"
+msgstr ""
+
+#: console.c:149
 msgid "Use -p/--profile to get a profile sample.\n"
 msgstr ""
 
-#: console.c:155
+#: console.c:151
 #, c-format
 msgid "Use -u/--user_profile {%s} to use a specified profile.\n"
 msgstr ""
 
-#: console.c:156
+#: console.c:152
 msgid "Use -v/--version to show the version information.\n"
 msgstr ""
 
-#: console.c:157
+#: console.c:153
 msgid ""
 "Use -e/-x/--execute {Command} to run a command. (Must be the final option).\n"
+msgstr ""
+
+#: console.c:154
+msgid ""
+"Use -E/-X {Command} to run a command without showing a comfirm dialog "
+"window.\n"
 "\n"
 msgstr ""
 
-#: console.c:159
+#: console.c:156
 #, c-format
 msgid "The %s system configure file is: %s\n"
 msgstr ""
 
-#: console.c:193
+#: console.c:189
 #, c-format
 msgid "And your %s profile is: "
 msgstr ""
 
-#: console.c:224
+#: console.c:218
 msgid "Default key binding:"
 msgstr ""
 
 #. TRANSLATE NOTE: Please be care of the spacing when translating the following key binding description.
 #. TRANSLATE NOTE: Please check it in [Right Click Menu] -> [Usage] -> [Key binding] page after translating.
-#: console.c:227
+#: console.c:221
 msgid ""
 "  * <Ctrl><`>           Disable/Enable hyperlinks, function keys and menu."
 msgstr ""
 
-#: console.c:229
+#: console.c:223
 msgid "  * <Ctrl><T>           Add a New tab with current directory.\n"
 msgstr ""
 
-#: console.c:230
+#: console.c:224
 msgid "  * <Ctrl><PgUp/PgDn>   Switch to Prev/Next tab.\n"
 msgstr ""
 
-#: console.c:231
+#: console.c:225
 msgid "  * <Ctrl><Home/End>    Switch to First/Last tab.\n"
 msgstr ""
 
-#: console.c:232
+#: console.c:226
 msgid "  * <Ctrl><[/]>         Move current tab Forward/Backward.\n"
 msgstr ""
 
-#: console.c:233
+#: console.c:227
 msgid "  * <Ctrl><Up/Down>     Move current tab to First/Last.\n"
 msgstr ""
 
-#: console.c:234
+#: console.c:228
 msgid "  * <Ctrl><F1~F12>      Switch to 1st ~ 12th tab.\n"
 msgstr ""
 
-#: console.c:235
+#: console.c:229
 msgid ""
 "  * <Ctrl><+/-/Enter>   Increase/Decrease/Reset the font size of current "
 "tab.\n"
 msgstr ""
 
-#: console.c:236
+#: console.c:230
 msgid ""
 "  * <Shift><Left/Right> Emulate a mouse Scroll Up/Down event on terminal.\n"
 msgstr ""
 
-#: console.c:237
+#: console.c:231
 msgid "  * <Shift><Up/Down>    Asks to Scroll Up/Down 1 line on terminal.\n"
 msgstr ""
 
-#: console.c:238
+#: console.c:232
 msgid ""
 "  * <Shift><PgUp/PgDn>  Gtk+ default behavior, Scroll Up/Down on terminal.\n"
 msgstr ""
 
-#: console.c:239
+#: console.c:233
 msgid ""
 "  * <Shift><Home/End>   Gtk+ default behavior, Scroll terminal to Top/"
 "Bottom.\n"
 msgstr ""
 
-#: console.c:240
+#: console.c:234
 msgid ""
 "  * <Alt><F11/Enter>    Switch between full/unfullwindow and full/"
 "unfullscreen.\n"
 msgstr ""
 
-#: console.c:241
+#: console.c:235
 msgid ""
 "  * <Ctrl><F>           Find text in the terminal.\n"
 "                        Use <F3>/<Shift><F3> to find Next/Prev.\n"
 msgstr ""
 
-#: console.c:243
+#: console.c:237
 msgid "  * <Ctrl><O>           Select all the text in the terminal.\n"
 msgstr ""
 
-#: console.c:244
+#: console.c:238
 msgid "  * <Ctrl><Del/Ins>     Copy/Paste the text in clipboard.\n"
 msgstr ""
 
-#: console.c:245
+#: console.c:239
 msgid "  * <Shift><Del/Ins>    Copy/Paste the text in primary clipboard.\n"
 msgstr ""
 
-#: console.c:246
+#: console.c:240
 msgid ""
 "                        (i.e. Emulate middle button mouse click to Copy/"
 "Paste)\n"
 msgstr ""
 
-#: console.c:248
+#: console.c:242
 msgid "Some key bindings that disabled by default but maybe useful:\n"
 msgstr ""
 
-#: console.c:249
+#: console.c:243
 msgid "  * <Ctrl><Q>           Trying to close current tab.\n"
 msgstr ""
 
-#: console.c:250
+#: console.c:244
 msgid ""
 "                        (Using <Ctrl><D> or 'exit' to close tabs is "
 "recommended)\n"
 msgstr ""
 
-#: console.c:251
+#: console.c:245
 msgid "  * <Ctrl><N>           Open a new window with current directory.\n"
 msgstr ""
 
-#: console.c:252
+#: console.c:246
 msgid "  * <Ctrl><E>           Rename the current tab.\n"
 msgstr ""
 
-#: console.c:259
+#: console.c:253
 #, c-format
 msgid "TIP: These key bindings may custom or disable by right click menu [%s]."
 msgstr ""
 
-#: console.c:259 menu.c:420
+#: console.c:253 menu.c:368
 msgid "Set key binding"
 msgstr ""
 
-#: dialog.c:122 dialog.c:3352 menu.c:2885
+#: dialog.c:117 dialog.c:2606 menu.c:2404
 msgid "The following error occurred:"
 msgstr ""
 
-#: dialog.c:187 menu.c:348
+#: dialog.c:181 menu.c:300
 msgid "Rename this tab"
 msgstr ""
 
-#: dialog.c:210
+#: dialog.c:204
 msgid "Please input the Label Name of this tab:"
 msgstr ""
 
-#: dialog.c:211
+#: dialog.c:205
 msgid "Label Name:"
 msgstr ""
 
-#: dialog.c:218 profile.c:881
-msgid "Find string"
-msgstr ""
-
-#: dialog.c:235
-msgid "Find: "
-msgstr ""
-
-#: dialog.c:258
-msgid "Find previous string"
-msgstr ""
-
-#: dialog.c:264
-msgid "Find next string"
-msgstr ""
-
-#: dialog.c:275
-msgid "Case sensitive"
-msgstr ""
-
-#: dialog.c:283
-msgid "Use Perl compatible regular expressions"
-msgstr ""
-
-#: dialog.c:324 dialog.c:397
+#: dialog.c:211 dialog.c:268
 msgid "Paste texts to every Vte Terminal"
 msgstr ""
 
-#: dialog.c:342
+#: dialog.c:229
 msgid "Please input the texts that will be paste to the Vte Terminals:"
 msgstr ""
 
-#: dialog.c:343
+#: dialog.c:230
 msgid "Text:"
 msgstr ""
 
-#: dialog.c:352
+#: dialog.c:239
 msgid "Append a <NewLine> to the end of the text."
 msgstr ""
 
-#: dialog.c:388
+#: dialog.c:259
 msgid "Grab keys"
 msgstr ""
 
-#: dialog.c:394
+#: dialog.c:265
 msgid ""
 "Paste the grabbed key to the Vte Terminals.\n"
 "It will be useful if you want to paste combined keys, like <Ctrl><C>."
 msgstr ""
 
-#: dialog.c:417 dialog.c:956
+#: dialog.c:287 dialog.c:736
 msgid "Key Value:"
 msgstr ""
 
-#: dialog.c:423
+#: dialog.c:293
 msgid "Entry"
 msgstr ""
 
-#: dialog.c:428
+#: dialog.c:298
 msgid "Add new locales and set the default locale"
 msgstr ""
 
 #. TRANSLATE NOTE: You may replace the following locales with the locale name of your country.
 #. TRANSLATE NOTE: For example, replace "zh_TW" with "ru_RU", replace "zh_TW.Big5" with "ru_RU.KOI8-R",
 #. TRANSLATE NOTE: or replace "zh_TW.UTF-8" with "ru_RU.UTF-8".
-#: dialog.c:447
+#: dialog.c:317
 msgid ""
 "The default locale used when initing a Vte Terminal.\n"
 "You may use \"zh_TW\", \"zh_TW.Big5\", or \"zh_TW.UTF-8\" here."
 msgstr ""
 
-#: dialog.c:451
+#: dialog.c:321
 msgid "Default locale:"
 msgstr ""
 
 #. TRANSLATE NOTE: You may replace the following locales with the locale name of your country.
 #. TRANSLATE NOTE: For example, replace "zh_TW" with "ja_JP", replace "zh_TW.Big5" with "ja_JP.EUC-JP",
 #. TRANSLATE NOTE: and replace "zh_TW.UTF-8" with "ja_JP.UTF-8".
-#: dialog.c:458
+#: dialog.c:328
 msgid ""
 "The locales list on right click menu, separate with <space>.\n"
 "You may use \"zh_TW\", \"zh_TW.Big5\", or \"zh_TW.UTF-8\" here.\n"
 "You may want to use \"UTF-8\" here if you have no locale data installed."
 msgstr ""
 
-#: dialog.c:463
+#: dialog.c:333
 msgid "Locales list:"
 msgstr ""
 
-#: dialog.c:471
-msgid "Change the saturation of background"
-msgstr ""
-
-#: dialog.c:480
-msgid "Change the Saturation of background:"
-msgstr ""
-
-#: dialog.c:505
+#: dialog.c:340
 msgid "Change the foreground color in terminal"
 msgstr ""
 
-#: dialog.c:532
+#: dialog.c:365
 msgid "Change the background color in terminal"
 msgstr ""
 
-#: dialog.c:556
+#: dialog.c:389
 msgid "Change the cursor color in terminal"
 msgstr ""
 
-#: dialog.c:577
-msgid ""
-"Drawn the text under the cursor with foreground and background colors "
-"reversed"
-msgstr ""
-
-#: dialog.c:588 dialog.c:2234
+#: dialog.c:413 dialog.c:1823
 #, c-format
 msgid "Change the ansi color [%s] in terminal"
 msgstr ""
 
-#: dialog.c:617
+#: dialog.c:439
 msgid "The brightness of ANSI colors:"
 msgstr ""
 
-#: dialog.c:633
+#: dialog.c:455
 msgid "ANSI Colors:"
 msgstr ""
 
-#: dialog.c:638 menu.c:471
+#: dialog.c:460 menu.c:415
 msgid "Invert color"
 msgstr ""
 
-#: dialog.c:706 menu.c:125
+#: dialog.c:513 menu.c:107
 #, c-format
 msgid "Change the %s color on tab"
 msgstr ""
 
-#: dialog.c:791 dialog.c:3170
+#: dialog.c:592 dialog.c:2443
 msgid "Bold Demo Text"
 msgstr ""
 
-#: dialog.c:845
+#: dialog.c:629
 msgid "Confirm to close multi tabs"
 msgstr ""
 
-#: dialog.c:854
+#: dialog.c:638
 msgid "You are about to close multi tabs. Continue anyway?"
 msgstr ""
 
-#: dialog.c:861 dialog.c:1348
+#: dialog.c:645 dialog.c:1112
 msgid "those tabs"
 msgstr ""
 
-#: dialog.c:867
+#: dialog.c:651
 msgid ""
 "You may press <Ctrl + Alt + Shift + Win> + <any key> here\n"
 "to get the key value used for the key binding."
 msgstr ""
 
-#: dialog.c:869
+#: dialog.c:653
 msgid "Get the key value for function key"
 msgstr ""
 
-#: dialog.c:922
+#: dialog.c:703
 msgid "Function Key Name"
 msgstr ""
 
-#: dialog.c:926
+#: dialog.c:707
 msgid "Key Bindings"
 msgstr ""
 
-#: dialog.c:934
+#: dialog.c:715
 msgid "Key Group: "
 msgstr ""
 
-#: dialog.c:944
+#: dialog.c:724
 msgid "Note: "
 msgstr ""
 
-#: dialog.c:966
+#: dialog.c:746
 msgid "Disable all the function keys."
 msgstr ""
 
-#: dialog.c:999
+#: dialog.c:779
 #, c-format
 msgid "Usage for %s %s"
 msgstr ""
 
-#: dialog.c:1024
+#: dialog.c:804
 msgid "Don't forget to save your settings after making any change!"
 msgstr ""
 
-#: dialog.c:1027 menu.c:416
+#: dialog.c:807 menu.c:364
 msgid "Usage"
 msgstr ""
 
-#: dialog.c:1031
+#: dialog.c:811
 msgid "Key binding"
 msgstr ""
 
@@ -460,7 +433,7 @@ msgstr ""
 #. TRANSLATE NOTE: Of corse, Translating the GPLv3 license text won't be a good idea,
 #. TRANSLATE NOTE: But it seems be safe to translate the following license declaration.
 #. TRANSLATE NOTE: Please just skip and leave it alone if you don't wanna translate it.
-#: dialog.c:1039
+#: dialog.c:819
 #, c-format
 msgid ""
 "Copyright (c) %s-%s  %s.  All rights reserved.\n"
@@ -479,189 +452,168 @@ msgid ""
 "along with %s.  If not, see <http://www.gnu.org/licenses/>."
 msgstr ""
 
-#: dialog.c:1052
+#: dialog.c:832
 msgid "License"
 msgstr ""
 
-#: dialog.c:1067
+#: dialog.c:847
 msgid "Translators"
 msgstr ""
 
 #. TRANSLATE NOTE: Please be care of the spacing when translating the following site informatoins.
 #. TRANSLATE NOTE: Please check it in [Right Click Menu] -> [Usage] -> [About] page after translating.
-#: dialog.c:1072
+#: dialog.c:852
 #, c-format
 msgid "HomePage: %s"
 msgstr ""
 
-#: dialog.c:1073
-#, c-format
-msgid "Github:   %s"
-msgstr ""
-
-#: dialog.c:1074
-#, c-format
-msgid "Blog:     %s"
-msgstr ""
-
-#: dialog.c:1075
-#, c-format
-msgid "Wiki:     %s"
-msgstr ""
-
-#: dialog.c:1076
+#: dialog.c:853
 #, c-format
 msgid "Issues:   %s"
 msgstr ""
 
-#: dialog.c:1077
-#, c-format
-msgid "IRC:      %s"
-msgstr ""
-
-#: dialog.c:1084
+#: dialog.c:859
 msgid "About"
 msgstr ""
 
-#: dialog.c:1101
-#, c-format
-msgid "There is still a running foreground program on #%d tab:"
+#: dialog.c:876
+msgid "There is still a running foreground program on this tab:"
 msgstr ""
 
-#: dialog.c:1103
+#: dialog.c:877
 #, c-format
 msgid ""
 "Terminate it by using `kill -9 %d' is recommended if it is non-response."
 msgstr ""
 
-#: dialog.c:1109 dialog.c:1261 dialog.c:1293 dialog.c:1329 dialog.c:1362
-#: dialog.c:1387
+#: dialog.c:883 dialog.c:1025 dialog.c:1057 dialog.c:1093 dialog.c:1126
+#: dialog.c:1151
 msgid "Continue anyway?"
 msgstr ""
 
-#: dialog.c:1111 dialog.c:1295
+#: dialog.c:885 dialog.c:1059
 msgid "Tip:"
 msgstr ""
 
-#: dialog.c:1120
+#: dialog.c:894
 msgid "Confirm to close running foreground program"
 msgstr ""
 
-#: dialog.c:1137 dialog.c:1319
+#: dialog.c:911 dialog.c:1083
 msgid "this tab"
 msgstr ""
 
-#: dialog.c:1144
+#: dialog.c:917
 msgid "Change the opacity of window"
 msgstr ""
 
-#: dialog.c:1146
+#: dialog.c:919
 msgid "Change the opacity of window:"
 msgstr ""
 
-#: dialog.c:1156
+#: dialog.c:929
 msgid "Change the opacity of window when inactive"
 msgstr ""
 
-#: dialog.c:1158
+#: dialog.c:931
 msgid "Change the opacity of window when inactive:"
 msgstr ""
 
-#: dialog.c:1206
+#: dialog.c:974
 msgid "Adjust the brightness of ANSI colors used in terminal"
 msgstr ""
 
-#: dialog.c:1211
+#: dialog.c:979
 msgid "Adjust the brightness of ANSI colors when inactive"
 msgstr ""
 
-#: dialog.c:1255
+#: dialog.c:1019
 msgid " is trying to execute the following command:"
 msgstr ""
 
-#: dialog.c:1264
+#: dialog.c:1028
 msgid "Confirm to execute -e/-x/--execute command"
 msgstr ""
 
-#: dialog.c:1284
+#: dialog.c:1048
 #, c-format
 msgid "The following programs are still running under #%d tab:"
 msgstr ""
 
-#: dialog.c:1286
+#: dialog.c:1050
 msgid "Using <Ctrl><D> or 'exit' to close tabs is recommended"
 msgstr ""
 
-#: dialog.c:1301
+#: dialog.c:1065
 msgid "Confirm to close a tab with child process"
 msgstr ""
 
-#: dialog.c:1325
+#: dialog.c:1089
 msgid "The following programs are still running under this window:"
 msgstr ""
 
-#: dialog.c:1331
+#: dialog.c:1095
 msgid "Confirm to close a window with child process"
 msgstr ""
 
-#: dialog.c:1352
+#: dialog.c:1116
 #, c-format
 msgid "Confirm to close %s"
 msgstr ""
 
-#: dialog.c:1355
+#: dialog.c:1119
 #, c-format
 msgid "The following programs are still running under %s:"
 msgstr ""
 
-#: dialog.c:1383
+#: dialog.c:1147
 msgid "Trying to paste the following texts to the Vte Terminal:"
 msgstr ""
 
-#: dialog.c:1390
+#: dialog.c:1154
 msgid "Confirm to paste texts to the Vte Terminal"
 msgstr ""
 
-#: dialog.c:1408
+#: dialog.c:1172
 msgid "Join"
 msgstr ""
 
-#: dialog.c:1410
+#: dialog.c:1173
 msgid "Remove '<Return>' in the text"
 msgstr ""
 
-#: dialog.c:1421
+#: dialog.c:1179
 msgid "Strip"
 msgstr ""
 
-#: dialog.c:1423
+#: dialog.c:1180
 msgid ""
 "Remove '<Return>', \"\\<Return>\", and \"\\<Return><<Space>\" in the text, "
 "then join '<Tab>' and '<Space>' into a single '<Space>'"
 msgstr ""
 
-#: dialog.c:2778
+#: dialog.c:2087
 #, c-format
 msgid ""
 "Try to kill %s with SIGKILL() to avoid terminate those programs!\n"
 "(MAY CAUSE DATA LOSS!!)"
 msgstr ""
 
-#: dialog.c:2792
+#: dialog.c:2101
 #, c-format
 msgid "Force to close all the tabs and windows, and exit %s!"
 msgstr ""
 
-#: dialog.c:2917
+#: dialog.c:2234
 #, c-format
 msgid "(Disabled, duplicated with [%s])"
 msgstr ""
 
-#: dialog.c:2926 dialog.c:3505 dialog.c:3556
+#: dialog.c:2243 dialog.c:2706 dialog.c:2757
 msgid "(Disabled)"
 msgstr ""
 
-#: dialog.c:3289
+#: dialog.c:2549
 #, c-format
 msgid ""
 "The locale \"%s\" seems NOT supported by your system!\n"
@@ -669,25 +621,16 @@ msgid ""
 "Please close all the windows of %s and try again."
 msgstr ""
 
-#: dialog.c:3293
+#: dialog.c:2553
 msgid "Not supported locale!"
 msgstr ""
 
-#: dialog.c:3364
-#, c-format
-msgid "You should upgrade to %s and recompile %s to support this feature."
-msgstr ""
-
-#: dialog.c:3365
-msgid "Not supported feature!"
-msgstr ""
-
-#: dialog.c:3513
+#: dialog.c:2714
 #, c-format
 msgid "Disable all the function keys of [%s] group."
 msgstr ""
 
-#: main.c:657
+#: main.c:337
 #, c-format
 msgid ""
 "The data got from socket seems incorrect.\n"
@@ -699,290 +642,286 @@ msgid ""
 "Please close all the windows of %s and try again."
 msgstr ""
 
-#: main.c:665
+#: main.c:345
 msgid "The format of socket data is out of date"
 msgstr ""
 
-#: menu.c:59
+#: menu.c:54
 msgid "Change text encoding"
 msgstr ""
 
-#: menu.c:60
+#: menu.c:55
 msgid "New tab"
 msgstr ""
 
-#: menu.c:61
+#: menu.c:56
 msgid "New tab with specified locale"
 msgstr ""
 
-#: menu.c:70 menu.c:2397
+#: menu.c:62 menu.c:2124
 msgid "New window with specified profile"
 msgstr ""
 
-#: menu.c:80
+#: menu.c:68
 msgid "Change the font"
 msgstr ""
 
-#: menu.c:87
+#: menu.c:74
 msgid "Change colors"
 msgstr ""
 
-#: menu.c:90
+#: menu.c:76
 msgid "Change the cursor color"
 msgstr ""
 
-#: menu.c:94
+#: menu.c:79
 msgid "Change the foreground color"
 msgstr ""
 
-#: menu.c:99
+#: menu.c:83
 msgid "Change the ANSI colors"
 msgstr ""
 
-#: menu.c:104
+#: menu.c:87
 msgid "Change the background color"
 msgstr ""
 
-#: menu.c:109
+#: menu.c:91
 msgid "Adjust the brightness of ANSI colors"
 msgstr ""
 
-#: menu.c:113
+#: menu.c:95
 msgid "Adjust the brightness when inactive"
 msgstr ""
 
-#: menu.c:138
+#: menu.c:119
 msgid "Change ANSI color theme"
 msgstr ""
 
-#: menu.c:148
+#: menu.c:125
 msgid "Background"
 msgstr ""
 
-#: menu.c:154
+#: menu.c:130
 msgid "Transparent window"
 msgstr ""
 
-#: menu.c:159
+#: menu.c:135
 msgid "Window opacity"
 msgstr ""
 
-#: menu.c:162
+#: menu.c:138
 msgid "Window opacity when inactive"
 msgstr ""
 
-#: menu.c:172
-msgid "Transparent background"
-msgstr ""
-
-#: menu.c:175
-msgid "Background saturation"
-msgstr ""
-
-#: menu.c:179
-msgid "Set background image"
-msgstr ""
-
-#: menu.c:192 window.c:3862
+#: menu.c:155 window.c:3614
 msgid "Clipboard"
 msgstr ""
 
-#: menu.c:196
+#: menu.c:159
 msgid "Copy URL"
 msgstr ""
 
-#: menu.c:201
+#: menu.c:164 window.c:790
 msgid "Copy"
 msgstr ""
 
-#: menu.c:205
+#: menu.c:168 window.c:791
 msgid "Paste"
 msgstr ""
 
-#: menu.c:212
+#: menu.c:175
 msgid "View clipboard"
 msgstr ""
 
-#: menu.c:216
+#: menu.c:179
 msgid "View primary clipboard"
 msgstr ""
 
-#: menu.c:227
+#: menu.c:188
 msgid "Scrollback lines"
 msgstr ""
 
-#: menu.c:236 profile.c:992
+#: menu.c:194 profile.c:970
 msgid "Clean scrollback lines"
 msgstr ""
 
-#: menu.c:242 profile.c:853
+#: menu.c:201 profile.c:974
+msgid "Split right"
+msgstr ""
+
+#: menu.c:203 profile.c:977
+msgid "Split down"
+msgstr ""
+
+#: menu.c:205 profile.c:983
+msgid "Close pane"
+msgstr ""
+
+#: menu.c:211 profile.c:831
 msgid "Misc"
 msgstr ""
 
-#: menu.c:244
+#: menu.c:213
 msgid "Paste to every Vte Terminal"
 msgstr ""
 
-#: menu.c:247
+#: menu.c:216
 msgid "Launch file manager"
 msgstr ""
 
-#: menu.c:252
+#: menu.c:221
 msgid "View page info"
 msgstr ""
 
-#: menu.c:260
+#: menu.c:227
 msgid "Erase Binding"
 msgstr ""
 
-#: menu.c:275
+#: menu.c:241
 msgid "Cursor Shape"
 msgstr ""
 
-#: menu.c:292
+#: menu.c:257
 msgid "Dim text when inactive"
 msgstr ""
 
-#: menu.c:297
+#: menu.c:261
 msgid "Dim window when inactive"
 msgstr ""
 
-#: menu.c:302
+#: menu.c:265
 msgid "Cursor blinks"
 msgstr ""
 
-#: menu.c:306
+#: menu.c:269
 msgid "Allow bold text"
 msgstr ""
 
-#: menu.c:313
+#: menu.c:276
 msgid "Need <Ctrl> pressed to open URL"
 msgstr ""
 
-#: menu.c:316
+#: menu.c:279
 msgid "Disable URL when <Ctrl> pressed"
 msgstr ""
 
-#: menu.c:323
+#: menu.c:286
 msgid "Audible bell"
 msgstr ""
 
-#: menu.c:327
-msgid "Visible bell"
-msgstr ""
-
-#: menu.c:332
+#: menu.c:289
 msgid "Urgent bell"
 msgstr ""
 
-#: menu.c:342
-msgid "Switch input methods"
+#: menu.c:293
+msgid "Copy selected text to clipboard"
 msgstr ""
 
-#: menu.c:361
+#: menu.c:309
 msgid "Show the tabs bar"
 msgstr ""
 
-#: menu.c:367
+#: menu.c:315
 msgid "Hide the tabs bar"
 msgstr ""
 
-#: menu.c:374
+#: menu.c:322
 msgid "Always show the tabs bar"
 msgstr ""
 
-#: menu.c:381
+#: menu.c:329
 msgid "Always hide the tabs bar"
 msgstr ""
 
-#: menu.c:391
+#: menu.c:339
 msgid "Increase window size"
 msgstr ""
 
-#: menu.c:394
+#: menu.c:342
 msgid "Decrease window size"
 msgstr ""
 
-#: menu.c:401
+#: menu.c:349
 msgid "Reset to user custom font/size"
 msgstr ""
 
-#: menu.c:404
+#: menu.c:352
 msgid "Reset to system font/size"
 msgstr ""
 
-#: menu.c:409
+#: menu.c:357
 msgid "Reset the content"
 msgstr ""
 
-#: menu.c:424
+#: menu.c:371
 msgid "User profile"
 msgstr ""
 
-#: menu.c:432
+#: menu.c:377 window.c:771
 #, c-format
 msgid "Quit %s"
 msgstr ""
 
-#: menu.c:502
+#: menu.c:445
 msgid "grayscale"
 msgstr ""
 
-#: menu.c:505
+#: menu.c:448
 msgid "(build-in)"
 msgstr ""
 
-#: menu.c:518
+#: menu.c:461
 #, c-format
 msgid "%s + custom"
 msgstr ""
 
-#: menu.c:655
+#: menu.c:602
 msgid "View current page information"
 msgstr ""
 
-#: menu.c:1099
+#: menu.c:1013
 msgid " (Wide)"
 msgstr ""
 
-#: menu.c:1554
+#: menu.c:1406
 msgid "Font Selection"
 msgstr ""
 
-#: menu.c:1857 menu.c:1864
+#: menu.c:1666 menu.c:1673
 msgid "Add other locales..."
 msgstr ""
 
-#: menu.c:1948 menu.c:1998
+#: menu.c:1751 menu.c:1788
 msgid "Other settings..."
 msgstr ""
 
-#: menu.c:1963
+#: menu.c:1765
 msgid "Save settings automatically"
 msgstr ""
 
-#: menu.c:1968
+#: menu.c:1770
 msgid "Save settings"
 msgstr ""
 
-#: menu.c:1971
+#: menu.c:1773
 msgid "Save settings as..."
 msgstr ""
 
-#: menu.c:1977
+#: menu.c:1779
 msgid "Reload settings"
 msgstr ""
 
-#: menu.c:2012
+#: menu.c:1802
 #, c-format
 msgid "%s default"
 msgstr ""
 
-#: menu.c:2034
+#: menu.c:1824
 msgid "System default"
 msgstr ""
 
-#: menu.c:2393
+#: menu.c:2120
 #, c-format
 msgid ""
 "The following settings:\n"
@@ -992,482 +931,497 @@ msgid ""
 "Please use [%s] instead."
 msgstr ""
 
-#: menu.c:2399
+#: menu.c:2126
 msgid "The following settings can NOT be applied"
 msgstr ""
 
-#: menu.c:2518
-msgid "Disable: Trying to use [Transparent Background] instead."
-msgstr ""
-
-#: menu.c:2524
-msgid "Scroll the background image along with the text"
-msgstr ""
-
-#: menu.c:2719
+#: menu.c:2254
 msgid "Open File"
 msgstr ""
 
-#: menu.c:2721
+#: menu.c:2256
 msgid "Save File"
-msgstr ""
-
-#: menu.c:2883
-#, c-format
-msgid "The following error occurred: %s"
 msgstr ""
 
 #. TRANSLATE NOTE: The "↲" is a replace character for <Enter> (<CR>, or <New Line>).
 #. TRANSLATE NOTE: You may translate it into something like "¶", "↵" or "↩".
-#: misc.c:692
+#: misc.c:762
 msgid "↲"
 msgstr ""
 
-#: notebook.c:727
+#: notebook.c:791
 msgid "Error while creating the child process:"
 msgstr ""
 
-#: notebook.c:736
+#: notebook.c:799
 msgid ""
 "Error while creating the child process!\n"
 "Please make sure the /dev/pts is mounted as a devpts file system!"
 msgstr ""
 
-#: notebook.c:749
+#: notebook.c:808
 msgid "Error when creating child process"
 msgstr ""
 
-#: profile.c:854
+#: profile.c:832
 msgid "Tab operation"
 msgstr ""
 
-#: profile.c:855
+#: profile.c:833
 msgid "Switch tab"
 msgstr ""
 
-#: profile.c:856
+#: profile.c:834
 msgid "Move tab"
 msgstr ""
 
-#: profile.c:857
+#: profile.c:835
 msgid "Switch to #? tab"
 msgstr ""
 
-#: profile.c:858
+#: profile.c:836
 msgid "Text operation"
 msgstr ""
 
-#: profile.c:859
+#: profile.c:837
 msgid "Scroll up/down"
 msgstr ""
 
-#: profile.c:860
+#: profile.c:838
 msgid "Font"
 msgstr ""
 
-#: profile.c:865
+#: profile.c:839
+msgid "Split panes"
+msgstr ""
+
+#: profile.c:843
 msgid "Disable/Enable functions"
 msgstr ""
 
-#: profile.c:867
+#: profile.c:845
 msgid "Disable/Enable hyperlinks, function keys and right click menu."
 msgstr ""
 
-#: profile.c:869
+#: profile.c:847
 msgid "Add new tab"
 msgstr ""
 
-#: profile.c:871
+#: profile.c:849
 msgid "Add a new tab."
 msgstr ""
 
-#: profile.c:873
+#: profile.c:851
 msgid "Close tab"
 msgstr ""
 
-#: profile.c:875
+#: profile.c:853
 msgid "Close current tab."
 msgstr ""
 
-#: profile.c:877
+#: profile.c:855
 msgid "Rename page name"
 msgstr ""
 
-#: profile.c:879
+#: profile.c:857
 msgid "Rename the page name of current tab."
 msgstr ""
 
-#: profile.c:883
+#: profile.c:859
+msgid "Find string"
+msgstr ""
+
+#: profile.c:861
 msgid "Find the strings matching the search regex."
 msgstr ""
 
-#: profile.c:884
+#: profile.c:862
 msgid "Find previous"
 msgstr ""
 
-#: profile.c:886
+#: profile.c:864
 msgid "Find the previous string matching the search regex."
 msgstr ""
 
-#: profile.c:887
+#: profile.c:865
 msgid "Find next"
 msgstr ""
 
-#: profile.c:889
+#: profile.c:867
 msgid "Find the next string matching the search regex."
 msgstr ""
 
-#: profile.c:891
+#: profile.c:869
 msgid "Switch to prev tab"
 msgstr ""
 
-#: profile.c:893
+#: profile.c:871
 msgid "Switch to prev tab."
 msgstr ""
 
-#: profile.c:895
+#: profile.c:873
 msgid "Switch to next tab"
 msgstr ""
 
-#: profile.c:897
+#: profile.c:875
 msgid "Switch to next tab."
 msgstr ""
 
-#: profile.c:899
+#: profile.c:877
 msgid "Switch to first tab"
 msgstr ""
 
-#: profile.c:901
+#: profile.c:879
 msgid "Switch to first tab."
 msgstr ""
 
-#: profile.c:903
+#: profile.c:881
 msgid "Switch to last tab"
 msgstr ""
 
-#: profile.c:905
+#: profile.c:883
 msgid "Switch to last tab."
 msgstr ""
 
-#: profile.c:907
+#: profile.c:885
 msgid "Move page forward"
 msgstr ""
 
-#: profile.c:909
+#: profile.c:887
 msgid "Move current page forward."
 msgstr ""
 
-#: profile.c:911
+#: profile.c:889
 msgid "Move page backward"
 msgstr ""
 
-#: profile.c:913
+#: profile.c:891
 msgid "Move current page backward."
 msgstr ""
 
-#: profile.c:915
+#: profile.c:893
 msgid "Move page to first"
 msgstr ""
 
-#: profile.c:917
+#: profile.c:895
 msgid "Move current page to first."
 msgstr ""
 
-#: profile.c:919
+#: profile.c:897
 msgid "Move page to last"
 msgstr ""
 
-#: profile.c:921
+#: profile.c:899
 msgid "Move current page to last."
 msgstr ""
 
-#: profile.c:926
+#: profile.c:904
 #, c-format
 msgid "Switch to #%d tab"
 msgstr ""
 
-#: profile.c:928
+#: profile.c:906
 #, c-format
 msgid "Switch #%d tab directly."
 msgstr ""
 
-#: profile.c:932
+#: profile.c:910
 msgid "New window"
 msgstr ""
 
-#: profile.c:934
+#: profile.c:912
 msgid "Open a new window with current dir."
 msgstr ""
 
-#: profile.c:936
+#: profile.c:914
 msgid "Select all"
 msgstr ""
 
-#: profile.c:938
+#: profile.c:916
 msgid "Select all the text in the Vte Terminal box."
 msgstr ""
 
-#: profile.c:940
+#: profile.c:918
 msgid "Copy to clipboard"
 msgstr ""
 
-#: profile.c:942
+#: profile.c:920
 msgid "Copy the text to clipboard."
 msgstr ""
 
-#: profile.c:944
+#: profile.c:922
 msgid "Paste the text"
 msgstr ""
 
-#: profile.c:946
+#: profile.c:924
 msgid "Paste the text in clipboard to the Vte Terminal box."
 msgstr ""
 
-#: profile.c:948
+#: profile.c:926
 msgid "Copy the text to primary clipboard"
 msgstr ""
 
-#: profile.c:950
+#: profile.c:928
 msgid ""
 "Copy the text to the primary clipboard.\n"
 "Normally it is copied to the primary clipboard already\n"
 "when you selected some text with mouse."
 msgstr ""
 
-#: profile.c:952
+#: profile.c:930
 msgid "Paste the text in primary clipboard"
 msgstr ""
 
-#: profile.c:954
+#: profile.c:932
 msgid ""
 "Paste the text in the primary clipboard to the Vte Terminal box.\n"
 "The default key binding is <Shift><Insert> in libvte if you disable it here."
 msgstr ""
 
-#: profile.c:956
+#: profile.c:934
 msgid "Increase font size"
 msgstr ""
 
-#: profile.c:958
+#: profile.c:936
 msgid "Increase the font size of current tab."
 msgstr ""
 
-#: profile.c:960
+#: profile.c:938
 msgid "Decrease font size"
 msgstr ""
 
-#: profile.c:962
+#: profile.c:940
 msgid "Decrease the font size of current tab."
 msgstr ""
 
-#: profile.c:964
+#: profile.c:942
 msgid "Reset font size"
 msgstr ""
 
-#: profile.c:966
+#: profile.c:944
 msgid "Reset the font of current tab to original size."
 msgstr ""
 
-#: profile.c:968
+#: profile.c:946
 msgid "Maximize the window"
 msgstr ""
 
-#: profile.c:970
+#: profile.c:948
 msgid "Try to maximize the window to use all available space on your display."
 msgstr ""
 
-#: profile.c:972
+#: profile.c:950
 msgid "Full screen"
 msgstr ""
 
-#: profile.c:974
+#: profile.c:952
 msgid "Asks to place window in the fullscreen/unfullscreen state."
 msgstr ""
 
-#: profile.c:976
+#: profile.c:954
 msgid "Scroll up"
 msgstr ""
 
-#: profile.c:978
+#: profile.c:956
 msgid "Emulate a mouse scroll up event on Vte Terminal box."
 msgstr ""
 
-#: profile.c:980
+#: profile.c:958
 msgid "Scroll down"
 msgstr ""
 
-#: profile.c:982
+#: profile.c:960
 msgid "Emulate a mouse scroll down event on Vte Terminal box."
 msgstr ""
 
-#: profile.c:984
+#: profile.c:962
 msgid "Scroll up 1 line"
 msgstr ""
 
-#: profile.c:986
+#: profile.c:964
 msgid "Asks to scroll up 1 line on Vte Terminal box."
 msgstr ""
 
-#: profile.c:988
+#: profile.c:966
 msgid "Scroll down 1 line"
 msgstr ""
 
-#: profile.c:990
+#: profile.c:968
 msgid "Asks to scroll down 1 line on Vte Terminal box."
 msgstr ""
 
-#: profile.c:994
+#: profile.c:972
 msgid "Asks to clean scrollback lines."
 msgstr ""
 
-#: profile.c:1003
+#: profile.c:976
+msgid "Split the current pane in two, side by side."
+msgstr ""
+
+#: profile.c:979
+msgid "Split the current pane in two, one above the other."
+msgstr ""
+
+#: profile.c:980
+msgid "Switch to next pane"
+msgstr ""
+
+#: profile.c:982
+msgid "Move the focus to the next pane of the current tab."
+msgstr ""
+
+#: profile.c:985
+msgid "Close the current pane. The tab closes with its last pane."
+msgstr ""
+
+#: profile.c:994
 msgid "Dump runtime debug data"
 msgstr ""
 
-#: profile.c:1005
+#: profile.c:996
 msgid "Dump the runtime data of LilyTerm for debug."
 msgstr ""
 
-#: profile.c:1033
+#: profile.c:1024
 msgid "Window Title"
 msgstr ""
 
-#: profile.c:1034
+#: profile.c:1025
 msgid "Running Command"
 msgstr ""
 
-#: profile.c:1035
+#: profile.c:1026
 msgid "Current Dir"
 msgstr ""
 
-#: profile.c:1036
+#: profile.c:1027
 msgid "Custom Tab Name"
 msgstr ""
 
-#: profile.c:1037
+#: profile.c:1028
 msgid "Root Privileges"
 msgstr ""
 
-#: profile.c:1038
+#: profile.c:1029
 msgid "Normal Text"
 msgstr ""
 
-#: profile.c:1072
+#: profile.c:1061
 msgid "Shift"
 msgstr ""
 
-#: profile.c:1076
+#: profile.c:1063
 msgid "Ctrl"
 msgstr ""
 
-#: profile.c:1078
+#: profile.c:1065
 msgid "Alt"
 msgstr ""
 
-#: profile.c:1088
+#: profile.c:1069
 msgid "Win"
 msgstr ""
 
-#: profile.c:1132
+#: profile.c:1098
 msgid "Background Color"
 msgstr ""
 
-#: profile.c:1133
+#: profile.c:1099
 msgid "Dark Red"
 msgstr ""
 
-#: profile.c:1134
+#: profile.c:1100
 msgid "Dark Green"
 msgstr ""
 
-#: profile.c:1135
+#: profile.c:1101
 msgid "Dark Yellow"
 msgstr ""
 
-#: profile.c:1136
+#: profile.c:1102
 msgid "Dark Blue"
 msgstr ""
 
-#: profile.c:1137
+#: profile.c:1103
 msgid "Dark Magenta"
 msgstr ""
 
-#: profile.c:1138
+#: profile.c:1104
 msgid "Dark Cyan"
 msgstr ""
 
-#: profile.c:1139
+#: profile.c:1105
 msgid "Dark White"
 msgstr ""
 
-#: profile.c:1140
+#: profile.c:1106
 msgid "Bright Black"
 msgstr ""
 
-#: profile.c:1141
+#: profile.c:1107
 msgid "Bright Red"
 msgstr ""
 
-#: profile.c:1142
+#: profile.c:1108
 msgid "Bright Green"
 msgstr ""
 
-#: profile.c:1143
+#: profile.c:1109
 msgid "Bright Yellow"
 msgstr ""
 
-#: profile.c:1144
+#: profile.c:1110
 msgid "Bright Blue"
 msgstr ""
 
-#: profile.c:1145
+#: profile.c:1111
 msgid "Bright Magenta"
 msgstr ""
 
-#: profile.c:1146
+#: profile.c:1112
 msgid "Bright Cyan"
 msgstr ""
 
-#: profile.c:1147
+#: profile.c:1113
 msgid "Foreground Color"
 msgstr ""
 
-#: profile.c:2985
+#: profile.c:2730
 msgid "The target file does NOT exist"
 msgstr ""
 
-#: profile.c:2996
+#: profile.c:2739
 msgid "The target file is a directory"
 msgstr ""
 
-#: profile.c:3044
+#: profile.c:2783
 #, c-format
 msgid "Error while writing profile '%s':"
 msgstr ""
 
-#: profile.c:3049
+#: profile.c:2788
 msgid "Error when writing profile"
 msgstr ""
 
-#: profile.c:3189
+#: profile.c:2893
 msgid ""
 "Some entry in profile is added, removed, or changed in this version.\n"
 "Please use [Save settings] on the right click menu to save your settings,\n"
 "and edit it manually if necessary.\n"
 msgstr ""
 
-#: profile.c:3195
+#: profile.c:2899
 #, c-format
 msgid ""
 "%s\n"
 "Your profile is %s."
 msgstr ""
 
-#: profile.c:3198
+#: profile.c:2902
 msgid "The format of your profile is out of date"
 msgstr ""
 
-#: profile.c:3226 profile.c:3229
+#: profile.c:2930 profile.c:2933
 #, c-format
 msgid ""
 "The profile \"%s\" is invalid:\n"
@@ -1475,16 +1429,174 @@ msgid ""
 "\t%s"
 msgstr ""
 
-#: profile.c:3237
+#: profile.c:2937
 msgid "The profile is invalid!"
 msgstr ""
 
-#: window.c:770
+#: search.c:159
+msgid "No match"
+msgstr ""
+
+#: search.c:182 window.c:795 window.c:796
+msgid "Find"
+msgstr ""
+
+#: search.c:216
+msgid "Case sensitive"
+msgstr ""
+
+#: search.c:220
+msgid "Use Perl compatible regular expressions"
+msgstr ""
+
+#: search.c:232
+msgid "Close: Esc"
+msgstr ""
+
+#: search.c:321
+msgid "Invalid regular expression"
+msgstr ""
+
+#: window.c:706 window.c:778
+msgid "New Window"
+msgstr ""
+
+#: window.c:753
+#, c-format
+msgid "About %s"
+msgstr ""
+
+#: window.c:759 window.c:760
+msgid "Services"
+msgstr ""
+
+#: window.c:764
+#, c-format
+msgid "Hide %s"
+msgstr ""
+
+#: window.c:767
+msgid "Hide Others"
+msgstr ""
+
+#: window.c:769
+msgid "Show All"
+msgstr ""
+
+#: window.c:777
+msgid "Shell"
+msgstr ""
+
+#: window.c:779
+msgid "New Tab"
+msgstr ""
+
+#: window.c:781
+msgid "Split Right"
+msgstr ""
+
+#: window.c:782
+msgid "Split Down"
+msgstr ""
+
+#: window.c:783
+msgid "Next Pane"
+msgstr ""
+
+#: window.c:784
+msgid "Close Pane"
+msgstr ""
+
+#: window.c:786
+msgid "Rename Tab..."
+msgstr ""
+
+#: window.c:787
+msgid "Close Tab"
+msgstr ""
+
+#: window.c:789
+msgid "Edit"
+msgstr ""
+
+#: window.c:792
+msgid "Select All"
+msgstr ""
+
+#: window.c:799
+msgid "Find..."
+msgstr ""
+
+#: window.c:800
+msgid "Find Next"
+msgstr ""
+
+#: window.c:801
+msgid "Find Previous"
+msgstr ""
+
+#: window.c:803
+msgid "Clear Scrollback"
+msgstr ""
+
+#: window.c:805
+msgid "View"
+msgstr ""
+
+#: window.c:806
+msgid "Bigger"
+msgstr ""
+
+#: window.c:807
+msgid "Smaller"
+msgstr ""
+
+#: window.c:808
+msgid "Default Size"
+msgstr ""
+
+#: window.c:810
+msgid "Full Screen"
+msgstr ""
+
+#: window.c:813
+msgid "Window"
+msgstr ""
+
+#: window.c:814
+msgid "Minimize"
+msgstr ""
+
+#: window.c:815
+msgid "Zoom"
+msgstr ""
+
+#: window.c:817
+msgid "Show Previous Tab"
+msgstr ""
+
+#: window.c:818
+msgid "Show Next Tab"
+msgstr ""
+
+#: window.c:820
+msgid "Bring All to Front"
+msgstr ""
+
+#: window.c:822
+msgid "Help"
+msgstr ""
+
+#: window.c:823
+msgid "LilyTerm Help"
+msgstr ""
+
+#: window.c:1165
 #, c-format
 msgid "\tWindow #%d, Page #%d: (%d) %s\n"
 msgstr ""
 
-#: window.c:774
+#: window.c:1169
 #, c-format
 msgid "\tPage #%d: (%d) %s\n"
 msgstr ""
