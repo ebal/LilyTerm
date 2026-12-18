@@ -9,6 +9,8 @@ Lu, Chao-Ming (Tetralet); their entries are converted from its ChangeLog.
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-18
+
 ### Changed
 
 - macOS: the menu bar follows the conventions of the other applications:
@@ -1690,6 +1692,7 @@ Update homepage, blog, phorum, IRC information.
 - Initial revision.
 
 [unreleased]: https://github.com/ebal/LilyTerm/compare/v0.15.0...HEAD
+[0.15.1]: https://github.com/ebal/LilyTerm/compare/v0.15.0...v0.15.1
 [0.15.0]: https://github.com/ebal/LilyTerm/compare/v0.14.5...v0.15.0
 [0.14.5]: https://github.com/ebal/LilyTerm/compare/v0.14.4...v0.14.5
 [0.14.4]: https://github.com/ebal/LilyTerm/compare/v0.14.3...v0.14.4
