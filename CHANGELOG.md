@@ -9,6 +9,15 @@ Lu, Chao-Ming (Tetralet); their entries are converted from its ChangeLog.
 
 ## [Unreleased]
 
+### Changed
+
+- macOS: the menu bar follows the conventions of the other applications:
+  the application menu holds [Services], which AppKit fills with the
+  services of the system; [Edit] holds a [Find] submenu ([Find...],
+  [Find Next], [Find Previous]), as Terminal.app has it; and a [Help] menu
+  was added, whose [LilyTerm Help] opens the dialog with the usage, the
+  key bindings, the license and the about of LilyTerm.
+
 ## [0.15.0] - 2026-11-10
 
 ### Added

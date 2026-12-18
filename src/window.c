@@ -533,6 +533,7 @@ static gboolean macos_command_key(GtkWidget *window, gint keyval, guint state)
 
 // tags for the items that are no key binding
 #  define MACOS_MENU_QUIT -1
+#  define MACOS_MENU_HELP -2
 
 #  define MACOS_EVENT_MODIFIER_SHIFT (1 << 17)
 #  define MACOS_EVENT_MODIFIER_CONTROL (1 << 18)
@@ -562,6 +563,20 @@ static gboolean macos_menu_activate(gpointer data)
 {
 	gint tag = GPOINTER_TO_INT(data);
 	if (tag == MACOS_MENU_QUIT) return macos_quit(NULL);
+
+	if (tag == MACOS_MENU_HELP)
+	{
+		// the Usage dialog: usage, key bindings, license, about
+		struct Window *help_window = macos_menu_window();
+		if (help_window && help_window->window)
+		{
+			GtkWidget *menu_active_window_orig = menu_active_window;
+			menu_active_window = help_window->window;
+			dialog(help_window->window, USAGE_MESSAGE);
+			menu_active_window = menu_active_window_orig;
+		}
+		return FALSE;
+	}
 
 	struct Window *win_data = macos_menu_window();
 	if (win_data && win_data->window && (tag >= 0) && (tag < KEYS))
@@ -739,6 +754,13 @@ static gboolean macos_create_menu_bar(gpointer data)
 	macos_menu_add_item(menu, title, "orderFrontStandardAboutPanel:", "", 0);
 	g_free(title);
 	macos_menu_add_separator(menu);
+	// The Services menu: AppKit fills it with the services of the system,
+	// LilyTerm only gives it a place in the application menu
+	id services = macos_menu_new(_("Services"));
+	id services_item = macos_menu_add_item(menu, _("Services"), NULL, "", 0);
+	((void (*)(id, SEL, id))objc_msgSend)(services_item, sel_registerName("setSubmenu:"), services);
+	((void (*)(id, SEL))objc_msgSend)(services, sel_registerName("release"));
+	macos_menu_add_separator(menu);
 	title = g_strdup_printf(_("Hide %s"), PACKAGE);
 	macos_menu_add_item(menu, title, "hide:", "h", MACOS_EVENT_MODIFIER_COMMAND);
 	g_free(title);
@@ -769,9 +791,14 @@ static gboolean macos_create_menu_bar(gpointer data)
 	macos_menu_add_key(menu, target, win_data, _("Paste"), KEY_PASTE_CLIPBOARD);
 	macos_menu_add_key(menu, target, win_data, _("Select All"), KEY_SELECT_ALL);
 	macos_menu_add_separator(menu);
-	macos_menu_add_key(menu, target, win_data, _("Find..."), KEY_FIND);
-	macos_menu_add_key(menu, target, win_data, _("Find Next"), KEY_FIND_NEXT);
-	macos_menu_add_key(menu, target, win_data, _("Find Previous"), KEY_FIND_PREV);
+	// Find as a submenu of its own, as Terminal.app has it
+	id find_menu = macos_menu_new(_("Find"));
+	id find_item = macos_menu_add_item(menu, _("Find"), NULL, "", 0);
+	((void (*)(id, SEL, id))objc_msgSend)(find_item, sel_registerName("setSubmenu:"), find_menu);
+	((void (*)(id, SEL))objc_msgSend)(find_menu, sel_registerName("release"));
+	macos_menu_add_key(find_menu, target, win_data, _("Find..."), KEY_FIND);
+	macos_menu_add_key(find_menu, target, win_data, _("Find Next"), KEY_FIND_NEXT);
+	macos_menu_add_key(find_menu, target, win_data, _("Find Previous"), KEY_FIND_PREV);
 	macos_menu_add_separator(menu);
 	macos_menu_add_key(menu, target, win_data, _("Clear Scrollback"), KEY_CLEAN_SCROLLBACK_LINES);
 
@@ -792,9 +819,15 @@ static gboolean macos_create_menu_bar(gpointer data)
 	macos_menu_add_separator(window_menu);
 	macos_menu_add_item(window_menu, _("Bring All to Front"), "arrangeInFront:", "", 0);
 
+	menu = macos_menu_bar_add(menu_bar, _("Help"));
+	id help_item = macos_menu_add_item(menu, _("LilyTerm Help"), "menuAction:", "", 0);
+	((void (*)(id, SEL, id))objc_msgSend)(help_item, sel_registerName("setTarget:"), target);
+	((void (*)(id, SEL, glong))objc_msgSend)(help_item, sel_registerName("setTag:"), (glong) MACOS_MENU_HELP);
+
 	id app = ((id (*)(Class, SEL))objc_msgSend)(objc_getClass("NSApplication"), sel_registerName("sharedApplication"));
 	((void (*)(id, SEL, id))objc_msgSend)(app, sel_registerName("setMainMenu:"), menu_bar);
 	((void (*)(id, SEL, id))objc_msgSend)(app, sel_registerName("setWindowsMenu:"), window_menu);
+	((void (*)(id, SEL, id))objc_msgSend)(app, sel_registerName("setServicesMenu:"), services);
 	((void (*)(id, SEL))objc_msgSend)(menu_bar, sel_registerName("release"));
 
 	macos_create_dock_menu(target);
